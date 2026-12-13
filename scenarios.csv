@@ -1,0 +1,4 @@
+case,price,unit_cost,fee,sold
+Base,5,2,60,22
+Higher costs,5,2.50,60,22
+No contribution,5,5,60,22
