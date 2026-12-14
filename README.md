@@ -1,21 +1,18 @@
-# Bakery break-even analysis
+# Bakery pricing and inventory
 
-Can a bakery cover a $60 market fee selling pastries at $5 each? This practice project uses fictional figures. No client work or real savings are claimed.
+Would selling out be better than having 15 pastries left?
 
-## Run the example
+With the sample demand estimates, selling 100 at $4.50 earns $190 after costs. Selling 85 at $5.50 earns $207.50. Both batches cost $260 to make and bring to market. The extra $17.50 depends on just four sales. At 81 sales the higher price falls behind.
 
-With Python 3, run `python3 analysis.py` from this folder. No packages are required. Edit the inputs in scenarios.csv to test a different assumption.
+![Interactive report preview](preview.png)
 
-## What the numbers mean
+## Try it
+Download the repository ZIP, unzip it and open index.html in a browser. No installation needed. Change demand to +30% and the best tested price moves to $6. Change the batch size to see the effect of running out.
 
-At $2 variable cost per pastry, each sale contributes $3 toward the fee. Selling 20 covers the fee. If cost rises to $2.50, the threshold rises to 24. With only 22 sales the modeled result drops from +$6 to −$5. That makes cost per unit worth checking before booking the market.
+## Reproduce the comparison
+Run python3 report.py with Python 3.9+ to rebuild index.html from pricing.csv and template.txt. Prices are in dollars in the CSV. The terminal prints price in cents, demand, units sold, leftovers and profit in cents for five demand scenarios, from −30% to +30%. The browser recalculates in JavaScript. The preview shows the original assumptions.
 
-The calculation assumes each pastry made is sold. It excludes unlisted labor, taxes, overhead and waste. This is contribution after a fee, not total business profit. If price is at or below unit cost, additional sales cannot cover a positive fee.
+Sales equal the smaller of demand and batch size. Profit equals sales revenue less the cost of every pastry baked and the fixed fee. Under these assumptions a smaller batch can save money but may leave demand unmet.
 
-## Practice before showing this work
-
-This starter was generated with ChatGPT. Keep that disclosure and describe your own changes accurately.
-
-- Predict the result at a $4.50 price before running the script. Add your own row and check it.
-- Extend the model for unsold inventory. At 25 baked and 22 sold, use 25 for ingredient costs and 22 for revenue.
-- Write a short explanation of what changed and which assumptions an owner would need to verify. Label all invented costs. Never include customer records.
+## Limits and authorship
+Independent student practice project with fictional inputs. No bakery provided data or endorsed the results. A real analysis would need observed sales, stockout times, carryover value and full costs. ChatGPT assisted with the code, interface and documentation. I ran the Python scenarios and checked the premium pricing calculations by hand.
